@@ -1,0 +1,44 @@
+<p-toast/>
+<form [formGroup]="bookForm" class="w-150 mx-auto shadow-xl p-10 bg-white-100 rounded-xl border border-gray-100">  
+    <h1 class="text-blue-10">Edit book</h1> 
+
+    <p-iftalabel class="my-3">
+        <input pInputText [style]="{ width: '100%' }" id="isbn" autocomplete="off" formControlName="isbn" />
+        <label for="isbn">ISBN</label>
+        <p class="text-red-500" *ngIf="getField('isbn')?.invalid && (getField('isbn')?.dirty || getField('isbn')?.touched)">invalid field</p>
+    </p-iftalabel>
+
+    <p-iftalabel class="my-3">
+        <input pInputText [style]="{ width: '100%' }" id="title" autocomplete="off" formControlName="title" pSize="large"/>
+        <label for="title">Title</label>
+        <p class="text-red-500" *ngIf="getField('title')?.invalid && (getField('title')?.dirty || getField('title')?.touched)">invalid field</p>
+    </p-iftalabel>
+
+    <div class="my-3 grid md:grid-cols-2 md:gap-6" >
+        <p-iftalabel>
+            <input pInputText id="publisher" [style]="{ width: '100%' }" autocomplete="off" formControlName="publisher"/>
+            <label for="publisher">Publisher</label>
+            <p class="text-red-500" *ngIf="getField('publisher')?.invalid && (getField('publisher')?.dirty || getField('publisher')?.touched)">invalid field</p>
+        </p-iftalabel>
+        <p-iftalabel >
+            <input pInputText id="language"  [style]="{ width: '100%' }" autocomplete="off" formControlName="language"/>
+            <label for="username">Language</label>
+            <p class="text-red-500" *ngIf="getField('language')?.invalid && (getField('language')?.dirty || getField('language')?.touched)">invalid field</p>
+        </p-iftalabel>
+    </div>
+    <div class="my-3 grid md:grid-cols-2 md:gap-6">
+        <p-iftalabel >
+            <input pInputText id="author"  [style]="{ width: '100%' }" autocomplete="off" formControlName="author"/>
+            <label for="author">Author</label>
+            <p class="text-red-500" *ngIf="getField('author')?.invalid && (getField('author')?.dirty || getField('author')?.touched)">invalid field</p>
+        </p-iftalabel>
+        <p-iftalabel >
+            <input pInputText id="nbPages"  [style]="{ width: '100%' }" autocomplete="off" formControlName="nbPages"/>
+            <label for="nbPages">Number of pages</label>
+            <p class="text-red-500" *ngIf="getField('nbPages')?.invalid && (getField('nbPages')?.dirty || getField('nbPages')?.touched)">invalid field</p>
+        </p-iftalabel>
+    </div>
+
+    <p-button class="mt-5" label="Save" icon="pi pi-check" [loading]="loading" (onClick)="onSubmit()" />
+
+</form> 
